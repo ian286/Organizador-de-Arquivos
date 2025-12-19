@@ -10,17 +10,17 @@ def organizar_arquivos(pasta):
     for arquivo in os.listdir(pasta):
         caminho_arquivo = os.path.join(pasta, arquivo)
 
-        # Ignora pastas
+        
         if os.path.isdir(caminho_arquivo):
             continue
 
         extensao = arquivo.split(".")[-1].lower()
         pasta_extensao = os.path.join(pasta, extensao)
 
-        # Cria a pasta se não existir
+        
         os.makedirs(pasta_extensao, exist_ok=True)
 
-        # Move o arquivo
+        
         shutil.move(caminho_arquivo, os.path.join(pasta_extensao, arquivo))
 
     print("✅ Arquivos organizados com sucesso!")
